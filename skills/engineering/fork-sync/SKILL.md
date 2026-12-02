@@ -7,7 +7,7 @@ disable-model-invocation: true
 # Fork sync
 
 This fork carries personal refinements on `personal` while upstream keeps moving.
-Adopting an upstream release is a **decision procedure**, not a merge: upstream's
+Adopting the upstream tip is a **decision procedure**, not a merge: upstream's
 text is the default for every skill, and a refinement survives only where real use
 shows the incident it prevents.
 
@@ -20,8 +20,8 @@ retire, stated explicitly for each cluster before any content changes.
 
 Read `FORK.md`, then fetch and measure the gap without touching `personal`. Report:
 
-- the baseline release recorded by the last merge, and the upstream target: the
-  newest release by default, an unreleased tip only on an explicit grant;
+- the baseline commit recorded by the last merge, and the upstream target: always
+  the tip of `upstream/main`, with no grant to request;
 - commit and file counts, and every skill upstream changed;
 - every skill the fork changed since the baseline, and which of those upstream
   also changed;
@@ -64,9 +64,9 @@ Completion: every cluster carries an explicit disposition.
 
 ## 4. Merge and validate
 
-Apply the dispositions with `FORK.md`'s ceremony and its release-versus-tip
-policy. Where a skill is kept or adapted, verify that its references, examples,
-and sibling dependencies still resolve after the merge.
+Apply the dispositions with `FORK.md`'s ceremony. Where a skill is kept or
+adapted, verify that its references, examples, and sibling dependencies still
+resolve after the merge.
 
 Run the repository's validation for what changed: `claude plugin validate .
 --strict` after manifest edits, `git diff --check`, and the tests belonging to

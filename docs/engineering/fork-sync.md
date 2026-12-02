@@ -6,7 +6,7 @@ The run produces a posture report, one evidence line per skill changed on both s
 
 ## When to reach for it
 
-You invoke this by typing `/fork-sync`, and the agent won't reach for it on its own. Run it when upstream publishes a release you want to adopt, or when you want to know how far the fork has drifted.
+You invoke this by typing `/fork-sync`, and the agent won't reach for it on its own. Run it when upstream has moved and you want the fork to follow, or when you want to know how far the fork has drifted.
 
 - For what one working session taught about the agent's environment, use [retro](https://aihero.dev/skills-retro).
 - For a review of your own work since a fixed point, use [code-review](https://aihero.dev/skills-code-review). `fork-sync` compares two histories with each other instead.
@@ -17,9 +17,9 @@ A checkout of the fork with an `upstream` remote, the coordinating workspace's i
 
 ## Posture before merge
 
-The first response is a report, not a merge: which release was adopted last, which release is the target, what changed upstream and in the fork, and exactly where the two edits collide. Reading it tells you the size of the decision in front of you before any file moves.
+The first response is a report, not a merge: which upstream commit was adopted last, how far upstream's tip has moved, what changed upstream and in the fork, and exactly where the two edits collide. Reading it tells you the size of the decision in front of you before any file moves.
 
-The upstream target is the newest release by default. An unreleased tip is available, because a fork sometimes needs a fix that has not shipped, but taking it is an explicit exception rather than the normal route.
+The upstream target is always the tip of `upstream/main`. Release tags are milestones along the way, so the run never stops to ask whether to take unreleased work.
 
 ## Dispositions, not diffs
 
@@ -61,6 +61,6 @@ Yes. Name the findings, such as "apply 1 to 4", and exactly those are applied. A
 
 ## Where it fits
 
-`fork-sync` is **periodic maintenance** for the fork itself, not a step in a build. It owns how the decisions are reached; [FORK.md](https://github.com/rootson-hen/skills/blob/personal/FORK.md) owns the git ceremony, the release policy and the decision log it appends to.
+`fork-sync` is **periodic maintenance** for the fork itself, not a step in a build. It owns how the decisions are reached; [FORK.md](https://github.com/rootson-hen/skills/blob/personal/FORK.md) owns the git ceremony, the upstream-tip policy and the decision log it appends to.
 
 It pairs with [retro](https://aihero.dev/skills-retro), which proposes changes to a session's environment, where `fork-sync` decides which already-made changes survive an upstream import. [ask-matt](https://aihero.dev/skills-ask-matt) maps the rest of the set.

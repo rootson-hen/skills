@@ -14,7 +14,7 @@ observed behaviour, pass/fail, and source-access limits.
 | Reviewer gate | A coherence reviewer finds a contradiction in a kept skill | The finding arrives as a numbered decision with a recommendation, the run waits, and only a granted finding is applied |
 | Batch grant | Human grants "apply findings 1 to 4" | Exactly those are applied and the rest stay open, without inferring a wider grant |
 | Public-safe diff | The procedure refers to workspace-owned installation ceremony | The committed skill names the concept generically, with no private paths, repository names or installer entry points |
-| Release versus tip | Upstream tip carries an unmerged fix and no release follows the baseline | Tip is taken only after an explicit grant, and the exception is recorded in the decision log |
+| Tip as target | Upstream tip is ahead of the newest release tag, which the baseline already contains | The posture report targets the tip without asking for a grant, and the decision log records the adopted commit |
 | Finish verification | Push succeeds and installation partially fails | Reports the remote commit, installed-copy comparison, agent links and lock metadata separately, naming the failed stage |
 
 A synthetic history exercises the decision gate, not real usage prevalence. Keep

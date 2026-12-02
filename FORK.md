@@ -12,8 +12,8 @@ refinements, not proposed upstream defaults.
 - `main`: the upstream branch as copied when the fork was created; not the
   customized branch and not required for updates.
 
-The initial baseline is upstream **v1.3.1**. After an update, the merge commit
-records the new release baseline.
+The initial baseline was upstream **v1.3.1**. After an update, the merge commit
+records the upstream commit it adopted as the new baseline.
 
 ## Make a customization
 
@@ -30,12 +30,14 @@ git log --oneline v1.3.1..personal --not upstream/main
 git diff v1.3.1 personal -- skills/
 ```
 
-Substitute the most recently merged upstream release for `v1.3.1` after updates.
+Substitute the most recently merged upstream commit for `v1.3.1` after updates.
 
-## Adopt an upstream release
+## Adopt the upstream tip
 
-Use tagged releases by default. Fetching discovers updates without changing
-`personal` or any installed skills. Review and merge explicitly.
+The target is always the tip of `upstream/main`: the owner has decided that the
+fork follows upstream's latest work, and release tags are milestones along the
+way, not gates. Fetching discovers updates without changing `personal` or any
+installed skills. Review and merge explicitly.
 
 Start with a clean working tree:
 
@@ -45,14 +47,13 @@ git status --short
 git fetch upstream --tags
 ```
 
-Choose a release from [upstream releases](https://github.com/mattpocock/skills/releases).
-For example, when adopting `v1.4.0` from `v1.3.1` (replace both tags with the actual
-releases):
+Measure the gap from the baseline recorded by the last merge. For example, when
+adopting the tip from baseline `5863806` (replace it with the actual baseline):
 
 ```sh
-git log --oneline v1.3.1..v1.4.0
-git diff --stat v1.3.1 v1.4.0
-git merge --no-ff --no-commit v1.4.0
+git log --oneline 5863806..upstream/main
+git diff --stat 5863806 upstream/main
+git merge --no-ff --no-commit upstream/main
 ```
 
 Resolve conflicts, then review the staged changes and each affected personal
@@ -63,13 +64,12 @@ purpose. Check affected docs and run the repository's relevant validation.
 ```sh
 git diff --cached
 git diff --check
-git commit -m "merge: adopt upstream v1.4.0"
+git commit -m "merge: adopt upstream main at <short sha>"
 git push origin personal
 ```
 
 Use `git merge --abort` to abandon an in-progress update. Adaptations made later
 should be separate focused commits that explain why the customization changed.
-Take unreleased upstream changes only as an explicit exception.
 
 ## Installation is separate
 
@@ -100,7 +100,7 @@ One entry per merge cluster, with the reasoning and the session evidence it
 rested on, so the next upstream collision can re-decide with context rather
 than from zero.
 
-**2026-11-14, upstream `5863806` (unreleased tip, explicit exception):**
+**2026-11-14, upstream `5863806` (tip):**
 
 - `implement-spec` step 4 (implementer startup): took upstream verbatim (fresh
   subagent per ticket, reset onto integration branch). No incident anywhere
