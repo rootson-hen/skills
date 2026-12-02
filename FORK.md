@@ -145,3 +145,35 @@ than from zero.
   fork-only skills to `aihero.dev/skills-<name>` URLs that upstream does not
   publish; that is a pre-existing fork-wide convention, not a merge
   regression.
+
+**2026-12-02, upstream `fe3b143` (tip, standing policy: the fork always follows the tip):**
+
+- `implement` closing paragraphs: adapted. Upstream's `fe3b143` (#1478) now
+  commits before `code-review`, which fixes the empty-diff problem the fork's
+  2026-11-14 pinned-base paragraph was written for, so the interim-commit and
+  uncommitted-scope explanation was retired. Kept: the `commit` skill for both
+  commits (leaving unrelated changes out), the pinned base, blind discovery with
+  the findings policy, and the validation-evidence and ticket-closure lines.
+  Evidence: no empty-diff review occurred in any store. The wording fired in two
+  real runs (ekmf 2026-11-24, jira-cli 2026-11-26: commit, review at a pinned
+  base, repairs on top) and upstream's order gives the same outcome in both.
+  Adjacent orchestrated runs kept unrelated files out of interim commits (a
+  stray `README.md`, an uncommitted `pom.xml`, twelve unfinished files), which a
+  blanket "commit your work" would sweep in. T3 and Bob had no direct
+  `/implement` runs; three delegated T3 implementers had the review step
+  overridden by the parent.
+- Coherence pass, granted: stale review-before-commit wording in `ask-matt`
+  (skill and docs), the two README blurbs, `implement` and `code-review` docs
+  pages; the `commit` skill named for the repair commit; `t3-implement` says the
+  implementer returns with work committed or made reviewable; `release-watch`
+  moved into the flat `in-progress` list; `triage` docs no longer claim setup
+  fails to create labels. Declined: recording the base before committing
+  (upstream's `code-review` asks for a fixed point and stops on an empty diff,
+  and both real runs chose a correct base); re-validating after repairs (a
+  pre-existing gap with no incident, and the ekmf run re-ran tests unprompted);
+  an "It's working if" bullet and a "now" wording nit; a fallback for a missing
+  `issue_dependencies_summary` in upstream's GitHub frontier query.
+- Auto-merged without a decision: `issue-tracker-github.md` (fork's orchestration
+  persistence section next to upstream's sub-issue frontier query) and
+  `in-progress/README.md`. Strict `claude plugin validate` fails on one
+  `CLAUDE.md` warning that predates this merge.

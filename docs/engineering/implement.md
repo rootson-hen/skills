@@ -1,6 +1,6 @@
 ## What it does
 
-`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it writes the code, drives [tdd](https://aihero.dev/skills-tdd) at the seams, typechecks as it goes, runs [code-review](https://aihero.dev/skills-code-review) at the end, and uses [commit](https://aihero.dev/skills-commit) to commit to the current branch.
+`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it writes the code, drives [tdd](https://aihero.dev/skills-tdd) at the seams, typechecks as it goes, uses [commit](https://aihero.dev/skills-commit) to commit to the current branch, then runs [code-review](https://aihero.dev/skills-code-review) over the commit and commits the repairs on top.
 
 It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a commit. That is what separates it from typing "build this" at a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent), which often redesigns the work while it builds it.
 
@@ -36,7 +36,7 @@ A run has five steps, in order:
 2. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time.
 3. Typecheck often, run single test files as it goes.
 4. Run the full required test scope and accept exact-source evidence with fresh reports, explicit skip policy and completed background commands.
-5. Run independent blind [code-review](https://aihero.dev/skills-code-review), adjudicate its claims, verify required repairs on the changed surface, then use [commit](https://aihero.dev/skills-commit) for the final local commit.
+5. Use [commit](https://aihero.dev/skills-commit) to commit this work's files, leaving unrelated changes out. Run independent blind [code-review](https://aihero.dev/skills-code-review) against a pinned base, adjudicate its claims, verify required repairs on the changed surface, and commit the repairs on top.
 
 One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to-tickets) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each ticket is self-contained, so you can discard the previous ticket's context.
 
@@ -58,7 +58,7 @@ Not with `/implement`: one invocation, one ticket. For a whole spec in one run, 
 
 **Does it follow the repository's commit requirements?**
 
-Yes. After review, it uses [commit](https://aihero.dev/skills-commit), which reads `docs/agents/commit-messages.md` from the target repository root when present. It follows that format and other applicable repository requirements, keeps normal Git hooks enabled, and asks if requirements conflict or remain unclear. The commit step does not push.
+Yes. Before review and again after repairs, it uses [commit](https://aihero.dev/skills-commit), which reads `docs/agents/commit-messages.md` from the target repository root when present. It follows that format and other applicable repository requirements, keeps normal Git hooks enabled, and asks if requirements conflict or remain unclear. The commit step does not push.
 
 **Can it open a pull request instead of committing?**
 
@@ -66,7 +66,7 @@ Not built in. It commits straight to the current branch. Several people find thi
 
 **`code-review` says it cannot see my changes.**
 
-`code-review` reviews `git diff <fixed-point>...HEAD`, which excludes staged and working-tree changes. `implement` runs it before committing, so unless an interim commit already exists there is nothing in that diff to review. The skill now requires a source snapshot that includes the work: an authorized interim commit for the normal HEAD diff, or an explicitly agreed uncommitted-input review. It does not silently review an empty diff.
+`code-review` reviews `git diff <fixed-point>...HEAD`, which excludes staged and working-tree changes. `implement` therefore commits the work before it calls `code-review`, so the diff holds the changes. If you run `code-review` directly on uncommitted work, commit first or agree an explicit uncommitted-input review.
 
 Separately, some people do not want the review inside the run at all, because an agent reviewing the code it just wrote is biased toward its own solution. Running [code-review](https://aihero.dev/skills-code-review) in a fresh session against a fixed point is a valid alternative. The same bias is why that skill runs its two axes in separate sub-agents.
 
@@ -94,7 +94,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://aihero.dev/skills-tdd), which it drives internally at each seam; and [code-review](https://aihero.dev/skills-code-review), which it runs against a pinned source snapshot before final closeout. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
+Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://aihero.dev/skills-tdd), which it drives internally at each seam; and [code-review](https://aihero.dev/skills-code-review), which it runs against a pinned base once the work is committed. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
 
 That trust is why [wayfinder](https://aihero.dev/skills-wayfinder) merges onto the chain at [to-spec](https://aihero.dev/skills-to-spec) rather than looping its map straight into `implement`. Go straight to `implement` from a map only when the effort turned out small.
 

@@ -36,7 +36,8 @@ bullets**, preferably end-to-end when feedback is tight, with no implementation
 subagents. Ticket boundaries checkpoint progress rather than reset context.
 Use shared recovery rules before any necessary replacement.
 
-The implementer returns before the base workflow's final `code-review` call.
+The implementer returns before the base workflow's `code-review` call, with the
+work committed or made reviewable under repository authority.
 The parent owns that call over the whole scope with fresh blind reviewers, then
 returns required repairs and the final `commit` step to the **same implementer**.
 The parent owns the checkpoint and tracker closure; delegate claim/evidence writes
