@@ -176,7 +176,8 @@ def deliver_event(state, event):
                        "delivery_id": event["event_id"] + ":" + str(event["generation"]),
                        "kind": event["kind"], "identity": state["identity"],
                        "creator": state["creator"]}, sort_keys=True).encode()
-    headers = {"Content-Type": "application/json", "X-Release-Event": event["event_id"]}
+    headers = {"Content-Type": "application/json", "User-Agent": "release-watch/1.0",
+               "X-Release-Event": event["event_id"]}
     secret = os.environ.get("RELEASE_CALLBACK_SECRET")
     if secret:
         import hmac

@@ -240,6 +240,21 @@ class WatchTests(unittest.TestCase):
         self.assertNotIn("EnvironmentVariables", value)
         self.assertNotIn("KeepAlive", value)
 
+    def test_callback_post_identifies_release_watch(self):
+        url = "https://example.invalid/token"
+        w.bind_callback(self.path, {"projectId": "project", "boundThreadId": "creator",
+                                    "scheduledTaskId": "task", "webhookUrl": url})
+        state = self.tick("succeeded")
+        with patch.dict(w.os.environ, {"RELEASE_CALLBACK_URL": url}, clear=True), \
+             patch.object(w.urllib.request, "build_opener") as build_opener:
+            open_request = build_opener.return_value.open
+            open_request.return_value.__enter__.return_value.status = 202
+            self.assertEqual(w.deliver_event(state, state["outbox"][0]), "accepted-unacknowledged")
+            open_request.assert_called_once()
+            request = open_request.call_args.args[0]
+            self.assertEqual(request.get_method(), "POST")
+            self.assertEqual(request.get_header("User-agent"), "release-watch/1.0")
+
     def test_wrong_injected_callback_url_never_sends(self):
         w.bind_callback(self.path, {"projectId": "project", "boundThreadId": "creator", "scheduledTaskId": "task", "webhookUrl": "https://example.invalid/right"})
         state = self.tick("succeeded")
