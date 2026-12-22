@@ -32,13 +32,13 @@ If the tickets came from [to-tickets](https://aihero.dev/skills-to-tickets), [se
 
 A run has five steps, in order:
 
-1. Read the ticket or spec and work out the seams.
+1. Read the spec or agreed plan, or fetch the ticket and resolve its linked spec if present. Agree the test seams and record the review base.
 2. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time.
 3. Typecheck often, run single test files as it goes.
-4. Run the full required test scope and accept exact-source evidence with fresh reports, explicit skip policy and completed background commands.
-5. Use [commit](https://aihero.dev/skills-commit) to commit this work's files, leaving unrelated changes out. Run independent blind [code-review](https://aihero.dev/skills-code-review) against a pinned base, adjudicate its claims, verify required repairs on the changed surface, and commit the repairs on top.
+4. Use [commit](https://aihero.dev/skills-commit) to commit this work's files, leaving unrelated changes out. Run independent blind [code-review](https://aihero.dev/skills-code-review) against a pinned base, adjudicate its claims, verify required repairs on the changed surface, and commit the repairs on top.
+5. Accept full required validation only for the final committed identity, with fresh reports, explicit skips and completed background commands. Report validation as unresolved if final evidence is unavailable.
 
-One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to-tickets) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each ticket is self-contained, so you can discard the previous ticket's context.
+One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to-tickets) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each run needs only its ticket and the spec, so you can discard the previous ticket's context.
 
 ## Pre-agreed seams
 
@@ -64,11 +64,9 @@ Yes. Before review and again after repairs, it uses [commit](https://aihero.dev/
 
 Not built in. It commits straight to the current branch. Several people find this too eager, because the code lands before they can verify it works. There is no configuration flag and no PR mode. People override it in the invocation ("commit to a branch and open a PR") or by editing their local copy of the skill. When the agent does write the PR, [pr](https://aihero.dev/skills-pr) shapes its body.
 
-**`code-review` says it cannot see my changes.**
+**Can I keep the review out of the run?**
 
-`code-review` reviews `git diff <fixed-point>...HEAD`, which excludes staged and working-tree changes. `implement` therefore commits the work before it calls `code-review`, so the diff holds the changes. If you run `code-review` directly on uncommitted work, commit first or agree an explicit uncommitted-input review.
-
-Separately, some people do not want the review inside the run at all, because an agent reviewing the code it just wrote is biased toward its own solution. Running [code-review](https://aihero.dev/skills-code-review) in a fresh session against a fixed point is a valid alternative. The same bias is why that skill runs its two axes in separate sub-agents.
+Yes. Some people do not want it there, because an agent reviewing the code it just wrote is biased toward its own solution. Running [code-review](https://aihero.dev/skills-code-review) in a fresh session against a fixed point is a valid alternative. The same bias is why that skill runs its two axes in separate sub-agents. When invoked directly, `code-review` uses committed changes by default, or explicitly agreed uncommitted inputs.
 
 **One ticket burned 150k tokens. Am I using it wrong?**
 
@@ -76,7 +74,7 @@ Probably not. The ticket is more likely too big. A run does codebase exploration
 
 **`/implement #2` in a fresh session worked on something completely unrelated.**
 
-The agent resolved `#2` against another numbered list in context, such as a todo file or checklist, rather than the configured tracker. `implement` now fetches a passed reference from the issue tracker and states its title before starting, and asks when the reference is ambiguous. Check that title matches the ticket you meant; passing the issue URL or `owner/repo#2` removes the ambiguity entirely.
+The agent resolved `#2` against another numbered list in context, such as a todo file or checklist, rather than the configured tracker. `implement` now fetches a passed reference (and its spec, if any) from the issue tracker, states the ticket's title before starting, and asks when the reference is ambiguous. Check that title matches the ticket you meant; passing the issue URL or `owner/repo#2` removes the ambiguity entirely.
 
 ## It's working if
 

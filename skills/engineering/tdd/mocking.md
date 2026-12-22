@@ -11,7 +11,7 @@ Don't mock:
 
 - Your own classes/modules
 - Internal collaborators
-- Anything you control
+- Internal collaborators, even when they are behind an interface. An interface to an external dependency is a boundary, not an internal collaborator.
 
 ## Designing for Mockability
 
@@ -63,7 +63,7 @@ interface Api {
 ```
 
 The SDK approach means:
-- Each mock returns one specific shape
+- Each mock returns one specific shape. Ground stubbed outcomes in dependency docs, a recording, or a contract test. Types suffice only when they constrain the outcome you stub.
 - No conditional logic in test setup
 - Easier to see which endpoints a test exercises
 - Type safety per endpoint

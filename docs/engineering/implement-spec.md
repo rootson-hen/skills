@@ -31,7 +31,7 @@ Everything lands on one branch. Each implementer:
 
 The parent can verify and perform a clean descendant fast-forward itself. A merger worker is reserved for substantive reconciliation or conflicts, followed by validation of the reconciled result.
 
-The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge and marks it ready at the end. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
+The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge. At authorized closeout it updates the PR body without dropping closing references, posts a public-safe summary of the adjudicated review and marks the PR ready once verification applies to its head, including required repairs. On resume it checks for the existing summary before posting again. Raw discovery reports stay local. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
 
 Implementers talk to the orchestrator through [context pointers](https://www.aihero.dev/ai-coding-dictionary/context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
 

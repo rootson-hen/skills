@@ -10,7 +10,7 @@ implementation starts only after the user approves it.
 
 ## Steps
 
-1. Call the Skill tool with `writing-for-agents` for the writing style guide.
+1. Call the Skill tool with `writing-for-agents` for the style guide to steering files.
 
 2. Read the specified session's **primary sources**, or the current session when
    none is specified. Preserve the user's focus and the assessed time/message

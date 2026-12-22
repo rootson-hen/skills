@@ -6,9 +6,9 @@ Before writing the message, it reads `docs/agents/commit-messages.md` from the t
 
 ## When to reach for it
 
-Use `/commit` when the work is ready for a local commit. The agent can also invoke it: [implement](https://aihero.dev/skills-implement) uses it after review, and [prototype](https://aihero.dev/skills-prototype) uses it to preserve a prototype on a throwaway branch.
+Use `/commit` when the work is ready for a local commit. The agent can also invoke it: [implement](https://aihero.dev/skills-implement) uses it before review and again after repairs.
 
-Keep repository-specific commit rules in `docs/agents/commit-messages.md`. [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) can help create it after you confirm the requirements and draft. The commit step reads it directly, with no policy pointer needed in `AGENTS.md` or `CLAUDE.md`.
+Keep repository-specific commit rules in `docs/agents/commit-messages.md`. The commit step reads it directly, with no policy pointer needed in `AGENTS.md` or `CLAUDE.md`.
 
 ## Common questions
 

@@ -20,7 +20,7 @@ Use this compact shape:
     "id": "C1",
     "claim": "Stable, concrete behavioral or standards claim",
     "source": {"repository": "owner/repository", "base": "full-base-sha", "head": "full-head-sha", "scope": "whole-feature", "inputs_digest": "optional-uncommitted-input-digest"},
-    "observations": [{"axis": "Spec", "round": "round-1", "local_id": "P1", "source": {"head": "original-reviewed-sha"}, "report": {"path": "round-1/spec.md", "sha256": "report-hash"}}],
+    "observations": [{"axis": "Spec", "round": "round-1", "local_id": "P1", "source": {"repository": "owner/repository", "base": "original-base-sha", "head": "original-reviewed-sha", "scope": "original-scope", "inputs_digest": "optional-original-uncommitted-input-digest"}, "report": {"path": "round-1/spec.md", "sha256": "report-hash"}}],
     "disposition": "accepted",
     "reason": "Evidence and authority for this decision",
     "repair": null,
@@ -30,7 +30,7 @@ Use this compact shape:
 }
 ```
 
-Preserve stable claims and original observations, including original reviewed identities, while recording their current applicability in `source`. A new observation of the same claim links to it; a distinct claim can link with `duplicate_of`. A repeated ID or similar wording is not proof of semantic equivalence. Compare concrete requirement, failure mechanism, inputs, consequence and changed source before deciding. Preserve disagreements and separate axes, even when they concern the same code.
+Preserve stable claims and original observations, including each observation's full original reviewed identity and input digest when present, while recording their current applicability in `source`. A new observation of the same claim links to it; a distinct claim can link with `duplicate_of`. A repeated ID or similar wording is not proof of semantic equivalence. Compare concrete requirement, failure mechanism, inputs, consequence and changed source before deciding. Preserve disagreements and separate axes, even when they concern the same code.
 
 | Disposition | Meaning |
 | --- | --- |

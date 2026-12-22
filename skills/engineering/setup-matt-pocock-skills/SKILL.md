@@ -11,7 +11,6 @@ Scaffold the per-repo configuration that the engineering skills assume:
 - **Issue tracker and orchestration persistence**: where issues and mutable run checkpoints live (GitHub by default; local markdown is also supported out of the box)
 - **Triage labels**: the strings used for the five canonical triage roles
 - **Domain docs**: where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them
-- **Commit messages** (optional): repository-specific rules for the `commit` skill
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -23,25 +22,24 @@ Look at the current repo to understand its starting state. Read whatever exists;
 
 - `git remote -v` and `.git/config`: is this a GitHub repo? Which one?
 - `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist, and does either already carry an `## Agent skills` section? Follow existing configuration pointers, regardless of their headings or paths, to the tracker and any ledger policy. Preserve custom locations and deliberate local exceptions.
-- `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file exists, offer to `git mv` it to its `GLOSSARY` name and rewrite those names in `docs/agents/domain.md`.
+- `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. Offer to migrate `CONTEXT.md` only if it defines domain terms, and `CONTEXT-MAP.md` only if it maps bounded contexts. Leave agent instructions alone. Check that the respective destination is free before proposing a rename, and update references in the configured domain doc.
 - `docs/adr/` and any `src/*/docs/adr/` directories
-- Existing pointed-to tracker/ledger docs and `docs/agents/`: does this skill's prior output already exist? Read any existing `commit-messages.md` so its policy is preserved.
+- Existing pointed-to tracker/ledger docs and `docs/agents/`: does this skill's prior output already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
-- Is the `commit` skill installed? This decides whether to offer Section D.
-- Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
+- [Bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense. Almost every repo has just one.
 
 ### 2. Present findings and ask
 
 Summarise what's present and what's missing. Then take the sections in order. One section, one answer, then the next.
 
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when there's no monorepo).
+Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when there's only one bounded context).
 
 **Section A: Issue tracker.**
 
 > Explainer: The "issue tracker" is where issues live for this repo. Skills like `to-tickets`, `triage`, and `to-spec` read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
 
-Default posture: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. Otherwise (or if the user prefers), offer:
+Preserve the configured tracker unless the user asks to change it. For new setup: If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. Otherwise (or if the user prefers), offer:
 
 - **GitHub**: issues live in the repo's GitHub Issues (uses the `gh` CLI)
 - **GitLab**: issues live in the repo's GitLab Issues (uses the [`glab`](https://gitlab.com/gitlab-org/cli) CLI)
@@ -50,7 +48,7 @@ Default posture: these skills were designed for GitHub. If a `git remote` points
 
 Record the choice in the existing pointed-to tracker doc, or `docs/agents/issue-tracker.md` for a new setup. With that choice, draft its orchestration persistence policy using [Checkpoint configuration](checkpoint-configuration.md). Include the recommended default in the draft; ask separately only when a backend limitation or exception needs a decision. This configures future runs, not a migration of active ledgers.
 
-The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off and don't raise it: a user who wants external PRs in the triage queue can flip the flag in the file later.
+Preserve any configured "PRs as a request surface" value unless the user approves a change. For new GitHub or GitLab setup, the template defaults it **off**.
 
 A GitHub or GitLab tracker needs a reachable repo. When the user picks one and no `git remote` points at that host, get the repo URL from them and wire it up (`git init` if needed, `git remote add origin <url>`) before going further. Done when `gh repo view` / `glab repo view` prints the project from inside this directory; if it can't, stop and tell the user what's missing.
 
@@ -64,11 +62,7 @@ The defaults are the five canonical roles, each label string equal to its name: 
 
 **Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
 
-Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
-
-**Section D: Commit messages.** Skip this section if the `commit` skill isn't installed. Keep an existing `docs/agents/commit-messages.md` unless the user requests changes.
-
-If the file is absent, ask whether the repo needs a specific commit-message format. Recommend leaving it absent when a concise Conventional Commit title and an optional useful body are sufficient. Otherwise, draft the file from the user's requirements. Record issue references, worklogs, or transitions only when explicitly required; do not invent them.
+Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found several bounded contexts. Then confirm which layout they want.
 
 ### 3. Confirm and edit
 
@@ -76,13 +70,12 @@ Show the user a draft of:
 
 - The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
 - The tracker doc, including its orchestration persistence policy or pointer, plus `docs/agents/domain.md` and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
-- Any proposed `docs/agents/commit-messages.md`, only if the user chose repository-specific rules
 
 Let them edit before writing.
 
 ### 4. Write
 
-**Pick the file to edit:**
+**Pick the file to edit:** Patch the existing authoritative block and its pointed-to docs. If multiple blocks conflict and authority is unclear, settle it before editing. Preserve configured values unless the user approves a change. Use this file precedence only when adding a new block:
 
 - If `CLAUDE.md` exists, edit it.
 - Else if `AGENTS.md` exists, edit it.
@@ -110,6 +103,8 @@ The block:
 [one-line summary of layout: "single-context" or "multi-context"]. See `[domain-doc-path]`.
 ```
 
+On GitLab, end the `### Issue tracker` summary with: "Write merge request (MR) descriptions with the `pr` skill."
+
 Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.
 
 When Section B ran on GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`).
@@ -122,10 +117,8 @@ Then write the docs files using the seed templates in this skill folder as a sta
 - [triage-labels.md](./triage-labels.md): label mapping (only if `triage` is installed)
 - [domain.md](./domain.md): domain doc consumer rules + layout
 
-For "other" issue trackers, write the tracker doc using the user's description and the checkpoint configuration reference. Reuse existing doc paths and pointers; the templates seed missing content rather than replace custom workflows. Keep provider-specific execution fields in the consuming skill, not in tracker configuration.
-
-Write `docs/agents/commit-messages.md` only after the user confirms its draft. Do not add a commit-policy pointer to `AGENTS.md` or `CLAUDE.md`; the `commit` skill reads the file directly.
+For "other" issue trackers, write the tracker doc using the user's description and the checkpoint configuration reference. Reuse existing doc paths and pointers; the templates seed missing content rather than replace custom workflows. Keep provider-specific execution fields in the consuming skill, not in tracker configuration. Leave existing commit-message policies untouched.
 
 ### 5. Done
 
-Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+Tell the user the setup is complete. Point to the configured docs. The user can edit them directly or rerun setup for an in-place refresh or a tracker change. Refreshes preserve custom policy and active ledgers.

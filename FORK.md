@@ -177,3 +177,52 @@ than from zero.
   persistence section next to upstream's sub-issue frontier query) and
   `in-progress/README.md`. Strict `claude plugin validate` fails on one
   `CLAUDE.md` warning that predates this merge.
+
+**2026-12-22, upstream `6634aff` (tip):**
+
+- `code-review` and `implement`: adapted. Kept scoped commits, a pinned
+  committed-only review by default, tracker pointers, blind discovery and a
+  separate findings ledger. Uncommitted inputs require explicit scope and a
+  shared, read-only snapshot. Took linked-spec fetch and dropped the reviewer
+  word cap. A December implementation used review and repair commits over a
+  pinned base; later reviews recorded optional work and verified blockers
+  separately. Validation and tracker closure remain separate.
+- `implement-spec`: adapted. A December adapter run withheld acceptance after a
+  green test run produced no receipt. Kept exact-source validation, adjudication,
+  targeted repair verification, and cleanup gates. Took delegated debugging and
+  adapted authorized PR closeout to preserve closing references and publish only
+  a public-safe adjudicated summary, not raw discovery reports.
+- `ask-matt`: adapted. Took the on-ramp count and ticket-plus-spec clarification.
+  A December router run used the upstream ticket-splitting route. The fork's
+  T3 routes were used separately and remain available, so their context and
+  execution differences stay in the map.
+- `prototype`: took upstream. No direct use found in the searched session stores.
+  There was no observed need for mandatory `commit` invocation or a particular
+  branch name; upstream still preserves the prototype off main.
+- `retro`: adapted. Kept a decision-ready first proposal and an approval gate:
+  December retrospectives returned evidence-backed proposals and waited for a
+  separate approval. Took upstream's steering-file style-guide wording.
+- `setup-matt-pocock-skills`: adapted. December setups supplied usable checkpoint
+  policies; the earlier fixed-path incident supports preserving existing pointers
+  and local exceptions. Took bounded contexts, safer glossary migration, and
+  GitLab updates. Retired the optional commit-policy interview; existing policy
+  files remain readable by `commit`.
+- `tdd`: adapted. December Java runs exercised the loop and supporting guides.
+  A live acceptance check caught a response shape that green offline tests had
+  missed. Kept Java examples and added upstream's independent-source mock-drift
+  guidance.
+- `grilling`: adapted. December runs returned the agreed summary without editing
+  and resumed only on a separate invocation. Kept that hard stop; took upstream's
+  requirement to settle relevant facts before finishing and dropped the explicit
+  instruction to keep asking unrelated questions while lookups are pending.
+- The in-progress index auto-merged the upstream `ea` rename and the fork's
+  `release-watch` entry.
+
+- Coherence pass: applied pinned review reads and original observation identity,
+  review-mode docs and router wording, tracker-aware spec resolution, explicit
+  implementation review bases, T3 snapshot handoffs, final-identity validation,
+  repair integration and repeat-safe PR closeout, release-note alignment, safer
+  glossary migration and in-place refresh, Java mock guidance, and the grilling
+  completion FAQs. Deferred existing frontier and test-seam orchestration gaps,
+  multi-context and selective-install setup gaps, caller approval boundaries,
+  and older router inaccuracies as separate work.
