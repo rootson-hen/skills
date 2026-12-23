@@ -44,12 +44,12 @@ implementation starts only after the user approves it.
      investigation rather than a tool with invented precision.
    - **Scope and route:** justify personal, shared/team, or external ownership by
      effects, not source visibility or ignore status. Name the implementation
-     boundary and needed authority. Account for rollout and coordination costs,
-     including the user's preference for personal experimentation, without making
-     that preference a ban on shared tools. Where relevant, recommend starting
-     and eventual scope and the evidence that would justify promotion. A personal
-     pilot can be a route to shared adoption; some shared risks need a shared
-     boundary immediately.
+     boundary and needed authority. For a reversible change to a single user's
+     tooling, recommend putting it into normal use once approved and checking
+     it through ordinary work. Justify staged rollout with a concrete need, such
+     as uncertain effects on other users or costly rollback. For a possible
+     shared rollout, name the evidence that would justify expanding it. When
+     other clients can affect shared state, assess the shared boundary directly.
    - **Trade-off and proof:** explain complexity and maintenance burden, compare
      the simplest credible alternative (including doing nothing), and state how
      to verify that the intervention addresses the observed pain. A complicated

@@ -19,10 +19,10 @@ Scope follows the effects, not whether a file is public or ignored:
 
 | Scope | What the recommendation explains |
 | --- | --- |
-| Personal | Why local tooling is sufficient and what it costs to maintain |
+| Personal | Why local tooling is sufficient and how to verify a reversible change in normal use once approved |
 | Shared or team | Why the shared boundary is needed despite coordination and rollout cost |
 | External | Which tool or provider owns the fix and what authority the route needs |
-| Personal pilot, possibly shared later | Why to start small and what evidence would justify promotion |
+| Staged rollout | What risk justifies staging and what evidence supports wider use |
 
 Personal experimentation can be cheaper and easier to reverse, but it cannot protect shared state from clients that bypass it. The recommendation makes that trade-off visible rather than silently imposing either scope.
 
@@ -64,7 +64,7 @@ Either works if the relevant original exchanges and artifacts remain accessible.
 
 - You can decide on a recommendation without asking which files, whose tooling, or why it is needed.
 - A complex proposal compares a simpler alternative and explains its maintenance cost.
-- Personal pilots can have justified promotion criteria, while shared risks can earn shared enforcement.
+- A reversible change for one user can take effect in normal use after approval. A staged rollout has a concrete reason.
 - An existing rule or check is recognized before another one is proposed.
 - Unsupported candidates disappear, even when that leaves no recommendations.
 
